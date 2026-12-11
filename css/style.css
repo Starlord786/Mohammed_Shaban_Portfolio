@@ -171,6 +171,7 @@ h1 .ch.fx,h1 .l:first-child .ch.fx{color:#fff;-webkit-text-stroke:0 transparent;
 .ct-ico svg{width:26px;height:26px;fill:currentColor}
 .ct-row:hover .ct-ico{color:#7cffb2;transform:scale(1.1)}
 .ct-row h4{margin:0;font-size:clamp(1.4rem,2.8vw,2.2rem);font-weight:850;letter-spacing:-.04em;color:#fff}
+.hybix-ico{width:26px;height:26px;object-fit:contain;display:block}
 .hybix-mark{height:clamp(24px,3.2vw,34px);width:auto;display:block;object-fit:contain;transition:transform .35s var(--ease)}
 .ct-row:hover .hybix-mark{transform:scale(1.04)}
 .ct-row-r{display:flex;align-items:center;gap:14px;color:#cfcfcf;font-weight:700;font-size:clamp(.95rem,1.4vw,1.15rem);transition:color .3s}
