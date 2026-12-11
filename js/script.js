@@ -7,7 +7,7 @@
     if(del&&c===0){del=false;w=(w+1)%words.length}
     c+=del?-1:1;setTimeout(tick,del?35:70)}
   if(reduce){el.textContent=words[0]}else{setTimeout(tick,900)}
-  // kinetic eccentric hero name
+  // hero name (scramble on load/click only, no hover effect)
   (function(){
     var h1=$("#hero-name"),home=$("#home");
     if(!h1)return;
@@ -21,7 +21,7 @@
         return '<span class="ch" data-ch="'+ch+'">'+ch+"</span>";
       }).join("");
       [].slice.call(w.querySelectorAll(".ch")).forEach(function(el){
-        chars.push({el:el,ch:el.getAttribute("data-ch"),cp:0,tp:0,dx:0,tdx:0});
+        chars.push({el:el,ch:el.getAttribute("data-ch")});
       });
     });
     if(reduce)return;
@@ -75,45 +75,13 @@
       });
     },4200);
 
-    // cursor proximity wave & variable-weight morph
-    var px=-9999,py=-9999,rafId=0;
-    function updateTargets(){
-      if(!hovering){
-        chars.forEach(function(c){c.tp=0;c.tdx=0});
-        return;
-      }
-      var R=Math.max(140,Math.min(260,innerWidth*.17));
-      chars.forEach(function(c){
-        var r=c.el.getBoundingClientRect();
-        var cx=r.left+r.width*.5,cy=r.top+r.height*.5;
-        var dist=Math.hypot(px-cx,py-cy);
-        var raw=Math.max(0,1-dist/R);
-        c.tp=raw*raw*(3-2*raw);
-        c.tdx=((cx-px)/R)*c.tp;
-      });
-    }
-    function tickChars(){
-      updateTargets();
-      var moving=false;
-      chars.forEach(function(c){
-        c.cp+=(c.tp-c.cp)*.2;
-        c.dx+=(c.tdx-c.dx)*.2;
-        if(Math.abs(c.tp-c.cp)>.002||Math.abs(c.tdx-c.dx)>.002)moving=true;
-        var p=c.cp;
-        c.el.style.setProperty("--p",p.toFixed(3));
-        c.el.style.setProperty("--dy",(-p*18).toFixed(2)+"px");
-        c.el.style.setProperty("--rot",(c.dx*-12).toFixed(2)+"deg");
-        c.el.style.setProperty("--sc",(1+p*.09).toFixed(3));
-        c.el.style.setProperty("--w",String(Math.round(900-p*320)));
-      });
-      if(hovering||moving){rafId=requestAnimationFrame(tickChars)}else{rafId=0}
-    }
-    function wakeChars(){if(!rafId)rafId=requestAnimationFrame(tickChars)}
+    // track cursor position (used only by the particle canvas)
+    var px=-9999,py=-9999;
     home.addEventListener("pointermove",function(e){
       if(e.pointerType==="touch")return;
-      px=e.clientX;py=e.clientY;hovering=true;wakeChars();
+      px=e.clientX;py=e.clientY;hovering=true;
     });
-    home.addEventListener("pointerleave",function(){hovering=false;wakeChars()});
+    home.addEventListener("pointerleave",function(){hovering=false});
 
     // hero ambient magnetic particle field
     var cv=$("#hero-canvas");
