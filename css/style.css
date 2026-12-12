@@ -56,7 +56,7 @@ h1 .l>span{display:inline-flex;flex-wrap:nowrap;align-items:baseline;position:re
 h1 .l .ol{gap:.028em;letter-spacing:0}
 h1 .ch{display:inline-block;position:relative;transform-origin:50% 72%;transform:translate3d(0,var(--dy,0px),0) rotate(var(--rot,0deg)) scale(var(--sc,1));font-variation-settings:"wght" var(--w,900);transition:color .22s var(--ease),-webkit-text-stroke .22s var(--ease),text-shadow .22s var(--ease);will-change:transform,font-variation-settings}
 h1 .l:first-child .ch{color:#fff;text-shadow:calc(var(--p,0) * -4px) 0 rgba(124,255,178,calc(var(--p,0) * .85)),calc(var(--p,0) * 4px) 0 rgba(255,42,133,calc(var(--p,0) * .72)),0 0 calc(var(--p,0) * 26px) rgba(124,255,178,.35)}
-h1 .ol .ch{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
+h1 .ol .ch{color:transparent;-webkit-text-stroke:2.5px #fff}
 h1 .ol .ch::before{content:attr(data-ch);position:absolute;inset:0;color:#7cffb2;-webkit-text-stroke:0 transparent;opacity:var(--p,0);transform:translate3d(calc(var(--p,0) * 2px),calc(var(--p,0) * -2px),0);text-shadow:0 0 26px rgba(124,255,178,.55);pointer-events:none}
 h1 .ch.sc,h1 .l:first-child .ch.sc{color:#7cffb2;-webkit-text-stroke:0 transparent;text-shadow:-3px 0 rgba(0,229,255,.75),3px 0 rgba(255,42,133,.7),0 0 24px rgba(124,255,178,.55)}
 h1 .ch.fx,h1 .l:first-child .ch.fx{color:#fff;-webkit-text-stroke:0 transparent;text-shadow:-4px 0 #7cffb2,4px 0 #ff2a85,0 0 28px rgba(124,255,178,.55)}
