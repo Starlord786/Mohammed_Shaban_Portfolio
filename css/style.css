@@ -192,6 +192,9 @@ footer a:hover{color:#fff}
   .ct-direct-row{gap:18px}
   .ct-row{padding:20px 0}
 }
+@media (max-width:860px){
+  .hcanvas{display:none}
+}
 @media (max-width:520px){
   .ct-row-r span{display:none}
 }

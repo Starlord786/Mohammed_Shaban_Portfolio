@@ -105,8 +105,9 @@
         }
       }
       resizeCv();addEventListener("resize",resizeCv);
+      var mobileMQ=matchMedia("(max-width:860px)");
       function drawCv(){
-        if(!homeVisible){cRaf=0;return}
+        if(!homeVisible||mobileMQ.matches){cRaf=0;return}
         ctx.clearRect(0,0,W,H);
         var cRect=cv.getBoundingClientRect();
         var mx=px-cRect.left,my=py-cRect.top,active=hovering&&px>-1000;
@@ -148,10 +149,12 @@
       }
       var hIo=new IntersectionObserver(function(es){
         homeVisible=es[0].isIntersecting;
-        if(homeVisible&&!cRaf)cRaf=requestAnimationFrame(drawCv);
+        if(homeVisible&&!mobileMQ.matches&&!cRaf)cRaf=requestAnimationFrame(drawCv);
       },{threshold:.02});
       hIo.observe(home);
-      cRaf=requestAnimationFrame(drawCv);
+      if(!mobileMQ.matches)cRaf=requestAnimationFrame(drawCv);
+      var wake=function(){if(!mobileMQ.matches&&homeVisible&&!cRaf){resizeCv();cRaf=requestAnimationFrame(drawCv)}};
+      if(mobileMQ.addEventListener)mobileMQ.addEventListener("change",wake);else if(mobileMQ.addListener)mobileMQ.addListener(wake);
     }
 
     // magnetic CTA & contact buttons
